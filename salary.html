@@ -24,15 +24,22 @@
     <div class="big" id="net">-</div>
     <table>
       <tr><td>월 급여 (세전)</td><td id="r-gross">-</td></tr>
-      <tr><td>국민연금 4.5%</td><td id="r-pension">-</td></tr>
-      <tr><td>건강보험 3.545%</td><td id="r-health">-</td></tr>
+      <tr><td>국민연금 4.75%</td><td id="r-pension">-</td></tr>
+      <tr><td>건강보험 3.595%</td><td id="r-health">-</td></tr>
       <tr><td>장기요양보험</td><td id="r-care">-</td></tr>
       <tr><td>고용보험 0.9%</td><td id="r-emp">-</td></tr>
       <tr><td>소득세+지방소득세 (추정)</td><td id="r-tax">-</td></tr>
     </table>
   </div>
   <h2>공제 항목 설명</h2>
-  <p class="body">월급에서는 국민연금(4.5%), 건강보험(3.545%), 장기요양보험(건강보험료의 12.95%), 고용보험(0.9%)이 공제되고, 근로소득세와 지방소득세가 원천징수됩니다. 소득세는 간이세액표 기준으로 부양가족 수와 비과세액에 따라 달라지며, 연말정산에서 최종 정산됩니다.</p>
+  <p class="body">월급에서는 국민연금(4.75%), 건강보험(3.595%), 장기요양보험(건강보험료의 13.14%), 고용보험(0.9%)이 공제되고, 근로소득세와 지방소득세가 원천징수됩니다. 소득세는 간이세액표 기준으로 부양가족 수와 비과세액에 따라 달라지며, 연말정산에서 최종 정산됩니다.</p>
+<figure class="fig"><img src="images/salary-deduction.png" alt="월급 공제 항목 도식: 국민연금, 건강보험, 장기요양, 고용보험, 소득세" loading="lazy"><figcaption>2026년 근로자 부담 요율 기준입니다.</figcaption></figure>
+  <h2>예시 계산</h2>
+  <p class="body">연봉 5,000만 원, 월 비과세액 20만 원이면 월 급여(세전)는 약 416만 7천 원입니다. 여기서 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 빼면 월 실수령액은 대략 360만 원 안팎으로 추정됩니다. 정확한 금액은 위 계산기에 본인 연봉을 넣어 확인하세요.</p>
+  <h2>급여명세서와 다른 이유</h2>
+  <p class="body">실제 명세서와 차이가 나는 흔한 이유는 세 가지입니다. 첫째, 국민연금은 기준소득월액 상한이 있어 고소득 구간에서는 비율이 낮아집니다. 둘째, 소득세는 부양가족 수와 비과세 항목(식대 등)에 따라 달라집니다. 셋째, 회사마다 상여금 지급 방식이 달라 월 급여 자체가 균등하지 않을 수 있습니다. 이 계산기는 부양가족 본인 1인, 비과세 월 20만 원, 2026년 요율 기준의 추정치입니다.</p>
+  <h2>함께 보면 좋은 계산기</h2>
+  <p class="body"><a href="severance.html">퇴직금 계산기</a> · <a href="unemployment.html">실업급여 계산기</a> · <a href="weekly-holiday.html">주휴수당·연차수당 계산기</a> · <a href="ai-budget.html">AI로 가계부 결산하기</a></p>
   <footer>※ 보험료율과 세액은 연도·개인 조건에 따라 달라지는 추정치입니다. 정확한 금액은 급여명세서를 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
 </div>
 <script>
@@ -59,9 +66,9 @@ function incomeTax(monthlyTaxable){
 function calc(){
   const gross=(+$('annual').value||0)/12;
   const taxable=Math.max(0,gross-(+$('nontax').value||0));
-  const pension=Math.min(taxable,6170000)*0.045;
-  const health=taxable*0.03545;
-  const care=health*0.1295;
+  const pension=Math.min(taxable,6590000)*0.0475;
+  const health=taxable*0.03595;
+  const care=health*0.1314;
   const emp=taxable*0.009;
   const tax=incomeTax(taxable)*1.1;
   $('net').textContent=won(gross-pension-health-care-emp-tax);
